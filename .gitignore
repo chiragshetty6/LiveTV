@@ -1,0 +1,16 @@
+.gradle/
+.idea/
+*.iml
+*.jks
+*.keystore
+local.properties
+**/build/
+captures/
+.externalNativeBuild/
+.cxx/
+.DS_Store
+
+dist/
+*.pk8
+*.p12
+TV_SIGNING_KEY*

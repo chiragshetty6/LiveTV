@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">ChiragShetty</string>
+    <string name="creator_name">Chirag Shetty</string>
+    <string name="creator_credit">LiveTV app created by Chirag Shetty</string>
+    <string name="brand">Chirag<font color="#62EAD0">Shetty</font></string>
+    <string name="live_tv">LIVE TV</string>
+    <string name="pick">Choose a channel to watch</string>
+    <string name="loading">Loading channels…</string>
+    <string name="retry">Try again</string>
+    <string name="stream_failed">This stream is unavailable.</string>
+    <string name="load_failed">Couldn’t load channels. Check your connection.</string>
+    <string name="empty_playlist">No compatible channels found.</string>
+    <string name="refresh">Refresh channels</string>
+    <string name="search">Search channels or categories</string>
+    <string name="clear">Clear search</string>
+    <string name="channels">Channels</string>
+    <string name="count">%,d</string>
+    <string name="no_results">No matching channels</string>
+    <string name="selected">Selected</string>
+    <string name="other">Live TV</string>
+    <string name="exit_full_screen">Exit full screen</string>
+    <string name="update_ready">Update available</string>
+    <string name="update_version">ChiragShetty %1$s is ready. Install it now?</string>
+    <string name="install_update">Install</string>
+    <string name="later">Later</string>
+    <string name="permission_denied">Update postponed. Allow installs from ChiragShetty to continue.</string>
+    <string name="install_failed">Couldn’t start the update. Try again when you next open the app.</string>
+</resources>

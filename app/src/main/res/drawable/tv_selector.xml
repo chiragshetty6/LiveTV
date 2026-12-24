@@ -1,0 +1,10 @@
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true">
+        <shape>
+            <gradient android:angle="0" android:startColor="#777C3AED" android:endColor="#55EC4899" />
+            <corners android:radius="14dp" />
+            <stroke android:width="3dp" android:color="@color/mint" />
+        </shape>
+    </item>
+    <item android:drawable="@android:color/transparent" />
+</selector>

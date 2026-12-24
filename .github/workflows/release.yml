@@ -1,0 +1,52 @@
+name: Release LiveTV
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+concurrency:
+  group: livetv-releases
+  cancel-in-progress: false
+jobs:
+  release:
+    if: github.repository == 'chiragshetty6/LiveTV' && (github.ref_type == 'tag' || github.ref_name == github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Build APK
+        run: bash gradlew --no-daemon assembleRelease
+      - name: Sign and verify
+        id: signing
+        env:
+          TV_SIGNING_KEY: ${{ secrets.TV_SIGNING_KEY }}
+        run: bash .github/sign-release.sh
+      - name: Publish a new stable release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.signing.outputs.tag }}
+          APK: ${{ steps.signing.outputs.apk }}
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_REF_TYPE" != tag ]]; then
+            if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" >/dev/null 2>&1; then
+              echo "Tag already exists. Increase versionCode and versionName." >&2
+              exit 1
+            fi
+          fi
+          releases=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100")
+          previous=$(jq '[.[] | select(.draft == false and .prerelease == false) | .assets[].name |
+            capture("^ChiragShettyLiveTV-(?<code>[0-9]+)\\.apk$").code | tonumber] | max // 0' <<< "$releases")
+          (( $(jq -r .versionCode dist/update.json) > previous ))
+          gh release create "$TAG" "$APK" dist/update.json --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" --title "ChiragShetty LiveTV $TAG" --latest \
+            --notes "Install the signed APK or open a previous updater-enabled build."
