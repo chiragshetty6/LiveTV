@@ -1,0 +1,23 @@
+name: Publish v1.3
+on:
+  push:
+    branches: ['release-v1.3-upload']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish signed APK and update metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_COMMIT: d5ecc3a891cfa038929a408ac39023b731fcf00d
+        run: |
+          set -euo pipefail
+          cd release-bootstrap
+          echo "$(jq -r .sha256 update.json)  ChiragShettyLiveTV-4.apk" | sha256sum -c -
+          gh release create v1.3 ChiragShettyLiveTV-4.apk update.json --repo "$GITHUB_REPOSITORY" --target "$SOURCE_COMMIT" --title "ChiragShetty LiveTV v1.3" --latest --notes "Android TV and phone APK with automatic in-app updates. Install the signed APK. If replacing the old differently signed APK, uninstall it first."
